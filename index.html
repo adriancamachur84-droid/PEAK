@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plan Fit Sin Pensar</title>
+
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #111;
+  color: white;
+  display: flex;
+  justify-content: center;
+  padding: 20px;
+}
+
+.container {
+  max-width: 420px;
+  width: 100%;
+}
+
+h1 {
+  text-align: center;
+}
+
+input, select, button {
+  width: 100%;
+  padding: 12px;
+  margin: 8px 0;
+  border-radius: 8px;
+  border: none;
+}
+
+button {
+  background: #00c853;
+  color: white;
+  font-weight: bold;
+}
+
+#resultado {
+  margin-top: 20px;
+  background: #222;
+  padding: 15px;
+  border-radius: 10px;
+}
+
+.hidden {
+  display: none;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+  <h1>🔥 Plan Fit Sin Pensar</h1>
+  <p>Calcula tu proteína y aprende a comer sin complicarte</p>
+
+  <form id="fitForm">
+    <input type="number" id="peso" placeholder="Peso (kg)" required>
+    <input type="number" id="estatura" placeholder="Estatura (cm)" required>
+    <input type="number" id="edad" placeholder="Edad" required>
+
+    <select id="actividad">
+      <option value="1.6">Actividad baja</option>
+      <option value="2.0">Actividad media</option>
+      <option value="2.2">Actividad alta</option>
+    </select>
+
+    <button type="submit">Calcular</button>
+  </form>
+
+  <div id="resultado" class="hidden"></div>
+</div>
+
+<script>
+document.getElementById("fitForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  const peso = parseFloat(document.getElementById("peso").value);
+  const actividad = parseFloat(document.getElementById("actividad").value);
+
+  const proteina = Math.round(peso * actividad);
+  const empanadas = Math.ceil(proteina / 40);
+
+  const resultado = `
+    <h2>🎯 Tu objetivo diario</h2>
+    <p><strong>${proteina}g de proteína</strong></p>
+
+    <h3>💡 Traducción real</h3>
+    <p>Eso es aproximadamente:</p>
+    <ul>
+      <li>${empanadas} empanadas fit (40g cada una)</li>
+      <li>+ huevos, pollo o atún durante el día</li>
+    </ul>
+
+    <h3>🔥 Regla clave</h3>
+    <p>Si tu comida no tiene proteína, no cuenta.</p>
+
+    <h3>🍽️ Qué comer sin pensar</h3>
+    <ul>
+      <li>Pollo, huevo, atún, carne</li>
+      <li>Yogurt griego</li>
+      <li>Empanada fit</li>
+    </ul>
+
+    <h3>🍿 Si te da hambre</h3>
+    <ul>
+      <li>Palomitas naturales</li>
+      <li>Gelatina light</li>
+      <li>Pepino o jícama</li>
+    </ul>
+
+    <h3>❌ Evita</h3>
+    <ul>
+      <li>Refrescos y jugos</li>
+      <li>Comer puro pan sin proteína</li>
+    </ul>
+
+    <h3>💊 Suplementos</h3>
+    <p>Proteína en polvo y creatina son opcionales.</p>
+
+    <h3>🚀 Atajo</h3>
+    <p>1 empanada = 40g proteína. Ya vas ganando.</p>
+  `;
+
+  const div = document.getElementById("resultado");
+  div.innerHTML = resultado;
+  div.classList.remove("hidden");
+});
+</script>
+
+</body>
+</html>
